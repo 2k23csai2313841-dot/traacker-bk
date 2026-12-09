@@ -77,17 +77,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const app = express();
 const httpServer = createServer(app);
-const allowedOrigins = new Set([clientUrl]);
-if (!isProduction) {
-  for (const origin of [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "http://127.0.0.1:5173",
-    "http://127.0.0.1:5174",
-  ]) {
-    allowedOrigins.add(origin);
-  }
-}
+const allowedOrigins = new Set([process.env.APP_URL?.replace(/\/$/, "")]);
 const corsOptions = {
   origin(origin, callback) {
     if (!origin || allowedOrigins.has(origin)) return callback(null, true);
