@@ -5,7 +5,7 @@ export function createReportRoutes(reportLimiter) {
   const router = Router();
   const controller = createReportController();
 
-  router.get("/:emailId", reportLimiter, controller.sendDailyReport);
+  router.get("/:emailId", controller.sendDailyReport);
 
   return router;
 }
