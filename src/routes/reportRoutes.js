@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { createReportController } from "../controllers/reportController.js";
 
-export function createReportRoutes(reportLimiter) {
+export function createReportRoutes() {
   const router = Router();
   const controller = createReportController();
 
