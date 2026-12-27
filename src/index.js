@@ -97,7 +97,7 @@ const authLimiter = rateLimit({
 
 
 app.use("/api/health", healthRoutes);
-app.use("/api/user", createReportRoutes(reportLimiter));
+app.use("/api/user", createReportRoutes());
 app.use("/api/auth", createAuthRoutes(authLimiter));
 app.use("/api", requireAuth, createApiRoutes({ io }));
 
